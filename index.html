@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device Panel — учебный макет</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◆</span><div><b>DEVICE PANEL</b><small>УЧЕБНЫЙ МАКЕТ</small></div></div>
+    <p class="nav-caption">РАБОЧАЯ ОБЛАСТЬ</p>
+    <button class="nav active" data-view="devices">▦ <span>Устройства</span></button>
+    <button class="nav" data-view="files">▤ <span>Файлы (пример)</span></button>
+    <button class="nav" data-view="terminal">⌘ <span>Консоль (демо)</span></button>
+    <p class="nav-caption">УПРАВЛЕНИЕ</p>
+    <button class="nav" data-view="settings">⚙ <span>Настройки стенда</span></button>
+    <div class="sidebar-bottom"><b>Локальный просмотр</b><small>Сетевые подключения отключены</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span>Панель / <b id="breadcrumb">Устройства</b></span><span id="today"></span></header>
+
+    <section class="view active" id="devices">
+      <div class="page-heading"><div><h1>Устройства</h1><p>Список демонстрационных записей. Статусы не являются результатом сетевой проверки.</p></div><button class="button primary" data-open="settings">＋ Добавить запись</button></div>
+      <div class="stats">
+        <div class="stat"><span>Всего записей</span><b id="totalCount">0</b><small>в демо-списке</small></div>
+        <div class="stat"><span>Фиксированные</span><b id="fixedCount">0</b><small>ручной список</small></div>
+        <div class="stat"><span>Нефиксированные</span><b id="dynamicCount">0</b><small>пример списка</small></div>
+        <div class="stat"><span>SSH-сессии</span><b>0</b><small>не используются</small></div>
+      </div>
+      <div class="section-heading"><h2>Фиксированные устройства</h2><span class="tag">MANUAL</span></div>
+      <div class="device-grid" id="fixedDevices"></div>
+      <div class="section-heading"><h2>Нефиксированные устройства</h2><span class="tag blue">DEMO DATA</span></div>
+      <div class="device-grid" id="dynamicDevices"></div>
+    </section>
+
+    <section class="view" id="files">
+      <div class="page-heading"><div><h1>Файловый раздел</h1><p>Только пример внешнего вида файлового менеджера.</p></div></div>
+      <div class="panel">
+        <div class="panel-heading"><b>📁 demo-root / samples</b><span class="tag">ТОЛЬКО ПРИМЕР</span></div>
+        <table><thead><tr><th>Имя</th><th>Тип</th><th>Размер</th><th>Дата</th></tr></thead>
+        <tbody><tr><td>📁 logs</td><td>Папка</td><td>—</td><td>Сегодня</td></tr><tr><td>📁 config-samples</td><td>Папка</td><td>—</td><td>Сегодня</td></tr><tr><td>📄 device-info.txt</td><td>Текст</td><td>2 KB</td><td>Вчера</td></tr><tr><td>📄 status-demo.csv</td><td>CSV</td><td>14 KB</td><td>Вчера</td></tr></tbody></table>
+        <p class="notice">Просмотр, скачивание и передача реальных файлов не подключены.</p>
+      </div>
+    </section>
+
+    <section class="view" id="terminal">
+      <div class="page-heading"><div><h1>Консоль</h1><p>Поле предназначено только для демонстрации оформления терминала.</p></div><span class="tag">ECHO DEMO</span></div>
+      <div class="terminal"><div class="terminal-title"><i></i><i></i><i></i><span>demo-console</span></div><div class="terminal-output" id="terminalOutput"><p>Демонстрационная консоль готова.</p><p>Введённый текст не будет выполнен.</p></div>
+        <form id="terminalForm" class="terminal-form"><label>demo@local:~$</label><input id="terminalInput" autocomplete="off" placeholder="Введите любой текст"><button class="button">Отправить</button></form>
+      </div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="page-heading"><div><h1>Настройки тестового стенда</h1><p>Поменяй отображаемые параметры в файле config.js.</p></div></div>
+      <div class="settings-grid">
+        <div class="panel"><h2>Текущая тестовая запись</h2><div class="setting-row"><span>Название</span><b id="testName"></b></div><div class="setting-row"><span>IP-адрес</span><b id="testIp"></b></div><div class="setting-row"><span>Порт</span><b id="testPort"></b></div><p class="notice">Это только подписи в интерфейсе. Проверка IP и порта не выполняется.</p></div>
+        <div class="panel"><h2>Добавить запись в список</h2><form id="addForm" class="form">
+          <label>Название устройства<input id="deviceName" required placeholder="Например, Test Node"></label>
+          <label>IP-адрес<input id="deviceIp" required placeholder="Например, 10.0.0.15"></label>
+          <label>Порт (только отображение)<input id="devicePort" type="number" min="1" max="65535" value="22" required></label>
+          <label>Раздел<select id="deviceType"><option value="fixed">Фиксированный список</option><option value="dynamic">Нефиксированный список</option></select></label>
+          <button class="button primary">Добавить локальную запись</button>
+        </form></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
