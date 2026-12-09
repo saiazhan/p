@@ -2,6 +2,14 @@ CREATE DATABASE IF NOT EXISTS device_panel
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE device_panel;
 
+-- Локальная учётная запись приложения. После первого теста смени пароль
+-- здесь и в .env на одинаковое собственное значение.
+CREATE USER IF NOT EXISTS 'device_panel'@'localhost' IDENTIFIED BY 'change-this-password';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX
+  ON device_panel.* TO 'device_panel'@'localhost';
+FLUSH PRIVILEGES;
+
+
 CREATE TABLE IF NOT EXISTS users (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   public_id CHAR(36) NOT NULL,
